@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon FlyBird - Cyberpunk Arcade Game</title>
+    <meta name="description" content="Fly through neon obstacles in this premium, fast-paced cyberpunk arcade game. Can you beat the high score? Play for free now!">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- 
+    === GOOGLE ADSENSE INTEGRATION ===
+    To activate live ads, uncomment the script tag below and replace "ca-pub-XXXXXXXXXXXXXXXX" with your Publisher ID.
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    -->
+</head>
+<body>
+    <!-- Main Game Container -->
+    <div id="game-container">
+        <!-- Canvas for Game Rendering -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Top Ads Space Holder (Clean responsive banner area) -->
+        <div id="top-ad-container" class="ad-slot">
+            <span class="ad-label">ADVERTISEMENT</span>
+            <!-- 
+            === TOP BANNER AD UNIT ===
+            To activate, uncomment the code below and input your data-ad-slot key.
+            
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:728px;height:90px"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                 data-ad-slot="YOUR_TOP_SLOT_ID"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+            -->
+            <div class="ad-placeholder">Banner Ad Space (728x90 / 320x50)</div>
+        </div>
+
+        <!-- Gameplay HUD Overlay (Visible while playing) -->
+        <div id="hud-overlay" class="ui-screen hidden">
+            <div class="hud-left">
+                <span class="hud-label">SCORE</span>
+                <span id="current-score" class="hud-value neon-blue-text">0</span>
+            </div>
+            <div class="hud-right">
+                <span class="hud-label">STARS</span>
+                <span id="star-count" class="hud-value neon-orange-text">0</span>
+            </div>
+        </div>
+
+        <!-- Pilot Name Entry Screen Overlay (Initial Screen) -->
+        <div id="name-screen" class="ui-screen active">
+            <div class="glass-panel">
+                <h1 class="game-title">
+                    <span class="neon-pink-text">PILOT</span>
+                    <span class="neon-blue-text">LOGIN</span>
+                </h1>
+                <p class="game-subtitle">INITIALIZE NEON CONNECTIVITY</p>
+                <div class="options-container" style="margin-top: 25px;">
+                    <div class="option-row" style="flex-direction: column; align-items: stretch; gap: 8px; padding: 15px;">
+                        <label style="text-align: center; margin-bottom: 5px;">PILOT CALLSIGN</label>
+                        <input type="text" id="pilot-name-input" class="neon-input" placeholder="ENTER NAME..." maxlength="12" autocomplete="off">
+                    </div>
+                </div>
+                <button id="auth-btn" class="neon-btn-primary" style="margin-top: 15px; margin-bottom: 0;">AUTHENTICATE</button>
+            </div>
+        </div>
+
+        <!-- Homepage / Start Screen Overlay -->
+        <div id="start-screen" class="ui-screen hidden">
+            <div class="glass-panel">
+                <h1 class="game-title">
+                    <span class="neon-pink-text">NEON</span>
+                    <span class="neon-blue-text">FLYBIRD</span>
+                </h1>
+                <p class="game-subtitle">CYBERPUNK TAP-AND-GO ARCADE</p>
+                <p class="pilot-welcome" style="font-size: 0.8rem; letter-spacing: 2px; color: rgba(255,255,255,0.6); margin-bottom: 20px;">
+                    WELCOME PILOT: <span id="pilot-name-display" class="neon-blue-text">UNKNOWN</span>
+                </p>
+
+                <!-- Instruction Info -->
+                <div class="instruction-box">
+                    <p class="pulse-text">Press SPACEBAR, CLICK, or TAP to jump</p>
+                </div>
+
+                <!-- Homepage Options & Settings -->
+                <div class="options-container">
+                    <!-- Difficulty Selector -->
+                    <div class="option-row">
+                        <label for="difficulty-select">SYSTEM SPEED</label>
+                        <select id="difficulty-select" class="neon-select">
+                            <option value="easy">EASY (NORMAL)</option>
+                            <option value="medium" selected>MEDIUM (FAST)</option>
+                            <option value="hard">HARDCORE (MATRIX)</option>
+                        </select>
+                    </div>
+
+                    <!-- Avatar Selector -->
+                    <div class="option-row">
+                        <label for="avatar-select">AVATAR CORE</label>
+                        <select id="avatar-select" class="neon-select">
+                            <option value="cyberjet" selected>CYBER-JET</option>
+                            <option value="phoenix">ROBO-PHOENIX</option>
+                            <option value="ufo">PLASMA-UFO</option>
+                        </select>
+                    </div>
+
+                    <!-- Sound Settings -->
+                    <div class="option-row">
+                        <label for="sound-toggle">AUDIO ENGINE</label>
+                        <button id="sound-toggle" class="neon-btn-toggle active">SYNTHS: ON</button>
+                    </div>
+                </div>
+
+                <!-- Primary Action -->
+                <button id="start-btn" class="neon-btn-primary">INITIALIZE GAME</button>
+
+                <!-- High Score Dashboard -->
+                <div class="dashboard-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">PERSONAL BEST</span>
+                        <span id="best-score-display" class="stat-value neon-green-text">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">TOTAL STARS</span>
+                        <span id="total-stars-display" class="stat-value neon-orange-text">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen Overlay -->
+        <div id="game-over-screen" class="ui-screen hidden">
+            <div class="glass-panel game-over-panel">
+                <h2 class="neon-pink-text text-glitch">CONNECTION LOST</h2>
+                <p class="game-over-subtitle">SYSTEM CRASHED</p>
+
+                <!-- Score and Stats summary -->
+                <div class="score-summary">
+                    <div class="score-row">
+                        <span id="score-label-display">PILOT'S SCORE:</span>
+                        <span id="final-score-display" class="neon-blue-text">0</span>
+                    </div>
+                    <div id="new-high-score-tag" class="high-score-banner hidden">
+                        ⚡ NEW RECORD ACHIEVED ⚡
+                    </div>
+                    <div class="score-row">
+                        <span>STARS COLLECTED:</span>
+                        <span id="round-stars-display" class="neon-orange-text">0</span>
+                    </div>
+                </div>
+
+                <!-- Game Over Actions -->
+                <div class="game-over-actions">
+                    <button id="restart-btn" class="neon-btn-primary">REBOOT SYSTEM</button>
+                    <button id="main-menu-btn" class="neon-btn-secondary">MAIN MENU</button>
+                </div>
+
+                <!-- Dynamic Ad Space Break -->
+                <div id="gameover-ad-container" class="ad-slot-gameover">
+                    <span class="ad-label">ADVERTISEMENT</span>
+                    <!-- 
+                    === GAMEOVER POPUP BANNER AD ===
+                    To activate, uncomment the code below and input your data-ad-slot key.
+                    
+                    <ins class="adsbygoogle"
+                         style="display:inline-block;width:300px;height:50px"
+                         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                         data-ad-slot="YOUR_GAMEOVER_SLOT_ID"></ins>
+                    <script>
+                         (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                    -->
+                    <div class="ad-placeholder-gameover">Ad slot between retries</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Ads Space Holder -->
+        <div id="bottom-ad-container" class="ad-slot">
+            <span class="ad-label">ADVERTISEMENT</span>
+            <!-- 
+            === BOTTOM FOOTER BANNER AD ===
+            To activate, uncomment the code below and input your data-ad-slot key.
+            
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:728px;height:90px"
+                 data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+                 data-ad-slot="YOUR_BOTTOM_SLOT_ID"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+            -->
+            <div class="ad-placeholder">Footer Banner Ad Space</div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="game.js"></script>
+</body>
+</html>
